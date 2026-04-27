@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Khalid Jamal | Data Mining Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Tajawal:wght@400;700&display=swap");
+
+      body {
+        background-color: #0f172a; /* Deep Dark Blue */
+        font-family: "Tajawal", sans-serif;
+        color: #f8fafc;
+      }
+      pre,
+      code {
+        font-family: "Fira Code", monospace !important;
+        font-size: 14px !important;
+      }
+      .code-container {
+        position: relative;
+        border: 1px solid #334155;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #1e293b;
+        margin-bottom: 2rem;
+        transition: all 0.3s ease;
+      }
+      .code-container:hover {
+        border-color: #38bdf8;
+        box-shadow: 0 0 20px rgba(56, 189, 248, 0.1);
+      }
+      .copy-btn {
+        position: absolute;
+        top: 12px;
+        left: 12px; /* Left because of RTL layout */
+        background: rgba(56, 189, 248, 0.1);
+        color: #38bdf8;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        cursor: pointer;
+        z-index: 10;
+        transition: all 0.2s ease;
+      }
+      .copy-btn:hover {
+        background: #38bdf8;
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body class="p-4 md:p-10">
+    <header class="max-w-5xl mx-auto text-center mb-12">
+      <h1
+        class="text-4xl md:text-6xl font-bold bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent mb-4"
+      >
+        Data Mining Repository
+      </h1>
+      <p class="text-slate-400 text-lg">
+        مكتبة الأكواد الخاصة بمشاريع معالجة البيانات والذكاء الاصطناعي
+      </p>
+    </header>
+
+    <main class="max-w-5xl mx-auto">
+
+      <section class="mb-10">
+        <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+          <span class="w-2 h-8 bg-purple-500 rounded-full"></span>
+          Data Preprocessing (MinMaxScaler)
+        </h2>
+        <div class="code-container">
+          <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+          <pre><code class="language-python">
+        import pandas as pd
+        import numpy as np
+            from sklearn.preprocessing import MinMaxScaler
+               file_path = r'C:\Users\East-Sound\Desktop\Data Mining section 4ITM\diabetes.csv'
+               df = pd.read_csv(file_path)
+               print(" First 5 rows of the dataset:")
+               print(df.head(5))
+               scaler = MinMaxScaler(feature_range=(0, 1))
+               rescaled_X = scaler.fit_transform(x)
+               np.set_printoptions(precision=3)
+               print("\n Rescaled feature data (first 5 rows):")
+               print(rescaled_X[0:5, :])
+</code></pre>
+        </div>
+      </section>
+
+
+
+
+      <section class="mb-10">
+        <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+          <span class="w-2 h-8 bg-purple-500 rounded-full"></span>
+          Data Preprocessing (Normalizer)
+        </h2>
+        <div class="code-container">
+          <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+          <pre><code class="language-python">
+        import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn. preprocessing import Normalizer
+
+file_path=r"C:\Users\East-Sound\Desktop\Data Mining 2025\diabetes.csv"
+df = pd.read_csv(file_path)
+
+print(" First 10 rows of the dataset:")
+print(df.head(10))
+
+data=[[148,33.6,50],
+[183,23.3,32],
+[ 197,30.5,53]]
+df=pd.DataFrame(data, columns=['Glucose',' BMI', 'Age '])
+
+print('Before Normalizer')
+print(df)
+norm=Normalizer()
+normalized=norm.fit_transform(df)
+print('after Normalizer')
+print(pd.DataFrame(normalized, columns=['Glucose',' BMI', 'Age']))
+</code></pre>
+        </div>
+      </section>
+
+
+
+
+
+      <section class="mb-10">
+        <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+          <span class="w-2 h-8 bg-purple-500 rounded-full"></span>
+          Data Preprocessing (StandardScaler)
+        </h2>
+        <div class="code-container">
+          <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+          <pre><code class="language-python">
+        import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import StandardScaler
+file_path=r"C:\Users\East-Sound\Desktop\Data Mining 2025\diabetes.csv"
+df = pd.read_csv(file_path)
+print(" First 10 rows of the dataset:")
+print(df.head(10))
+
+np.set_printoptions(precision=3)
+print("\n Standardized feature data (first 5 rows):")
+print(rescaled_X[0:5, :])
+
+import pandas as pd
+
+array=df.values
+X = array[:, 0:8]
+Y = array[:, 8]
+scaler = StandardScaler()
+rescaled_X=scaler.fit_transform(X)
+</code></pre>
+        </div>
+      </section>
+
+
+
+
+
+
+
+
+      <section class="mb-10">
+        <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+          <span class="w-2 h-8 bg-purple-500 rounded-full"></span>
+          Data Preprocessing (MARKET ANALYSIS)
+        </h2>
+        <div class="code-container">
+          <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+          <pre><code class="language-python">
+       import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import warnings
+warnings.filterwarnings('ignore')
+np.random.seed(42)
+n_samples= 1000
+data={
+'age': np.random.randint(18, 65, n_samples),
+'income': np.random.normal(50000, 15000, n_samples),
+'spending_score': np.random.randint(1, 100, n_samples),
+'purchase_frequency' :np. random. poisson(5, n_samples),
+'customer_tenure': np. random. exponential(3, n_samples),
+'product_category': np.random. choice(['Electronics', 'Clothing', 'Books', 'Home'], n_samples),
+'region': np.random. choice(['North', 'South', 'East', 'West'], n_samples)}
+print(data)
+df = pd.DataFrame(data)
+df['income' ]=np.abs(df['income']) #Ensure positive income
+df['total_spent'] = df['income'] * df['spending_score'] / 100
+print("Dataset Overview:")
+print(df.head())
+print(f"\nDataset Shape: {df.shape}")
+print("\nBasic Statistics:")
+print(df.describe())
+def perform_eda(df):
+print(" === EXPLORATORY DATA ANALYSIS === ")
+print("\n1. Missing Values:")
+print(df.isnull().sum())
+print("\n2. Data Types:")
+print(df.dtypes)
+print("\n3. Correlation Matrix:")
+numeric_df = df.select_dtypes(include=[np.number])
+plt.figure(figsize=(10, 8))
+sns.heatmap(numeric_df.corr(), annot=True, cmap='coolwarm', center=0)
+plt. title('Correlation Matrix')
+plt.tight_layout()
+plt.show()
+print("\n4. Distribution of Numerical Features:")
+numeric_df.hist(bins=30, figsize=(15, 10))
+plt. suptitle('Distribution of Numerical Features')
+plt.tight_layout()
+plt.show()
+print("\n5. Categorical Features Analysis:")
+categorical_cols = df.select_dtypes(include=['object' ]) . columns
+for col in categorical_cols:
+print(f"\n{col}:")
+print(df[col].value_counts())
+perform_eda(df)
+</code></pre>
+        </div>
+      </section>
+      <section class="mb-10">
+        <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+          <span class="w-2 h-8 bg-purple-500 rounded-full"></span>
+          Data Preprocessing (ELBOW)
+        </h2>
+        <div class="code-container">
+          <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+          <pre><code class="language-python">
+        import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.preprocessing import StandardScaler, LabelEncoder
+from sklearn.cluster import KMeans
+from sklearn. ensemble import RandomForestClassifier
+import warnings
+warnings. filterwarnings('ignore')
+
+np.random.seed(42)
+n_samples= 1000
+data={
+'age': np.random.randint(18, 65, n_samples),
+'income': np.random.normal(50000, 15000, n_samples),
+'spending_score': np.random.randint(1, 100, n_samples),
+'purchase_frequency' :np. random. poisson(5, n_samples),
+'customer_tenure': np.random. exponential(3, n_samples),
+'product_category': np.random. choice(['Electronics', 'Clothing', 'Books', 'Home'], n_samples),
+'region': np.random. choice(['North', 'South', 'East', 'West'], n_samples)
+}
+df = pd. DataFrame(data)
+df['income' ]=np. abs(df['income' ])
+
+
+df['total_spent'] = df['income'] * df['spending_score'] / 100
+print("Dataset Overview:")
+print(df.head())
+
+def customer_segmentation(df):
+print(" === CUSTOMER SEGMENTATION === ")
+# Select features for clustering
+features = ['age', 'income', 'spending_score', 'purchase_frequency']
+X = df[features ]
+
+# Standardize the features
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(x)
+# Find optimal number of clusters using Elbow Method
+wcss = []
+for i in range(1, 11):
+kmeans = KMeans(n_clusters=i, random_state=42)
+kmeans. fit(X_scaled)
+wcss. append(kmeans. inertia_)
+plt.figure(figsize=(10, 6))
+plt.plot(range(1, 11), wcss, marker='o')
+plt.title('Elbow Method for Optimal Clusters')
+plt.xlabel('Number of Clusters')
+plt.ylabel('WCSS')
+plt.show()
+# Apply K-Means with optimal clusters
+kmeans = KMeans(n_clusters=4, random_state=42)
+df['cluster'] = kmeans. fit_predict(X_scaled)
+# Analyze clusters
+print("\nCluster Analysis:")
+cluster_summary = df.groupby('cluster') [features ].mean()
+print(cluster_summary)
+
+
+</code></pre>
+        </div>
+      </section>
+
+
+
+      <section class="mb-10">
+        <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+          <span class="w-2 h-8 bg-purple-500 rounded-full"></span>
+          Data Preprocessing (EDA)
+        </h2>
+        <div class="code-container">
+          <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+          <pre><code class="language-python">
+       import pandas as pd
+import numpy as np
+import warnings
+warnings. filterwarnings('ignore')
+!pip install mlxtend
+from mlxtend. frequent_patterns import apriori, association_rules
+from mlxtend. frequent_patterns import apriori, association_rules
+np.random.seed(42)
+n_samples = 1000
+
+data = {
+'age': np.random.randint(18, 65, n_samples),
+'income': np.random.normal(50000, 15000, n_samples),
+'spending_score': np.random.randint(1, 100, n_samples),
+'purchase_frequency': np.random. poisson(5, n_samples),
+'customer_tenure': np.random. exponential(3, n_samples),
+'product_category': np. random. choice(['Electronics', 'Clothing', 'Books', 'Home'], n_samples),
+'region': np.random. choice(['North', 'South', 'East', 'West'], n_samples)
+}
+df
+def association_rule_mining(df):
+print(" === ASSOCIATION RULE MINING === ")
+transactions = []
+for _ in range(500):
+transaction = set()
+if np.random.random() > 0.7:
+transaction.add('Laptop')
+if np.random.random() > 0.6:
+transaction. add( 'Mouse')
+if np.random.random() > 0.5:
+transaction.add('Keyboard')
+if np.random.random() > 0.8:
+transaction. add( 'Monitor')
+
+df = pd.DataFrame(data)
+if np.random.random() > 0.9:
+transaction. add( 'Headphones')
+if len(transaction) > 0:
+transactions. append(transaction)
+all_products = ['Laptop', 'Mouse', 'Keyboard', 'Monitor', 'Headphones']
+transaction_matrix = []
+for transaction in transactions:
+row = [1 if product in transaction else 0 for product in all_products]
+transaction_matrix. append(row)
+transaction_df = pd. DataFrame(transaction_matrix, columns=all_products)
+frequent_itemsets = apriori(transaction_df, min_support=0.1, use_colnames=True)
+print("Frequent Itemsets:")
+print(frequent_itemsets)
+rules = association_rules(frequent_itemsets, metric="confidence", min_threshold=0.1)
+print("\nAssociation Rules:")
+print(rules[['antecedents', 'consequents', 'support', 'confidence', 'lift']])
+return rules
+rules=association_rule_mining(df)
+</code></pre>
+        </div>
+      </section>
+
+
+      
+
+
+
+
+
+
+
+
+
+    </main>
+
+    <footer
+      class="text-center py-10 text-slate-500 text-sm border-t border-slate-800 mt-10"
+    >
+      &copy; 2026 Developed by
+      <span class="text-blue-400 font-bold">PROGR</span>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+
+    <script>
+      function copyCode(button) {
+        const code = button.nextElementSibling.innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          const originalText = button.innerText;
+          button.innerText = "تم النسخ! ✓";
+          button.style.background = "#10b981";
+          button.style.color = "#ffffff";
+
+          setTimeout(() => {
+            button.innerText = originalText;
+            button.style.background = "rgba(56, 189, 248, 0.1)";
+            button.style.color = "#38bdf8";
+          }, 2000);
+        });
+      }
+    </script>
+  </body>
+</html>
